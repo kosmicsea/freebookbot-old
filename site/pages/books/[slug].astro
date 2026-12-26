@@ -1,0 +1,42 @@
+---
+import { books } from '../../lib/books';
+import Layout from '../../layouts/Layout.astro';
+
+export function getStaticPaths() {
+  return books.map(b => ({ params: { slug: b.slug }, props: { book: b } }));
+}
+const { book } = Astro.props;
+---
+<Layout title={book.title} description={book.description.slice(0, 160)}>
+  <article class="detail">
+    {book.cover_url && <img src={book.cover_url} alt="" class="cover" />}
+    <h1>{book.title}</h1>
+    {book.author && <p class="author">{book.author}</p>}
+    {book.description && <p>{book.description}</p>}
+
+    {book.tags.length > 0 && (
+      <ul class="tags">
+        {book.tags.map(t => <li><a href={`/tag/${t}`}>{t.replace(/-/g, ' ')}</a></li>)}
+      </ul>
+    )}
+
+    <dl>
+      <dt>Source</dt><dd>{book.source}</dd>
+      <dt>Format</dt><dd>{book.formats.join(', ') || 'multiple'}</dd>
+      {book.pages && (<><dt>Pages</dt><dd>{book.pages}</dd></>)}
+      {book.published_year && (<><dt>Year</dt><dd>{book.published_year}</dd></>)}
+      <dt>First listed</dt><dd>{book.first_seen}</dd>
+    </dl>
+
+    <p><a class="read" href={book.url} rel="noopener">Read on {book.source} →</a></p>
+    {book.download_url && (
+      <p><a href={book.download_url} rel="noopener">Direct download</a></p>
+    )}
+  </article>
+</Layout>
+<style>
+  .detail { max-width: 40rem; }
+  .cover { max-width: 200px; }
+  dl { display: grid; grid-template-columns: 8rem 1fr; gap: .25rem; }
+  dt { opacity: .6; }
+</style>
