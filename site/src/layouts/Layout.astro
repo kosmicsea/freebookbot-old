@@ -1,0 +1,31 @@
+---
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="alternate" type="application/rss+xml" title="RSS" href="/feed.xml" />
+  </head>
+  <body>
+    <header><a href="/">Free ebooks for self-sufficiency</a></header>
+    <main><slot /></main>
+    <footer>
+      <p>All titles are public-domain or freely licensed. Sources: Project Gutenberg,
+      Internet Archive, Standard Ebooks.</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root { color-scheme: light dark; --ink: #1a1a1a; --bg: #fafafa; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #e8e8e8; --bg: #141414; } }
+  body { font: 16px/1.6 system-ui, sans-serif; color: var(--ink); background: var(--bg);
+         max-width: 60rem; margin: 0 auto; padding: 2rem 1rem; }
+  a { color: inherit; }
+  header { border-bottom: 1px solid currentColor; padding-bottom: .75rem; margin-bottom: 2rem; }
+  footer { border-top: 1px solid currentColor; margin-top: 3rem; padding-top: 1rem; font-size: .85rem; }
+</style>
