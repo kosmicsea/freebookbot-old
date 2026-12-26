@@ -1,0 +1,44 @@
+name: update-books
+
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-books
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Run bot
+        env:
+          FBB_USER_AGENT: ${{ vars.FBB_USER_AGENT }}
+        run: python run.py
+
+      - name: Commit data
+        run: |
+          git config user.name  "freebookbot"
+          git config user.email "freebookbot@users.noreply.github.com"
+          if git diff --quiet -- data/; then
+            echo "no changes"
+          else
+            git add data/
+            git commit -m "data: refresh $(date -u +%F)"
+            git push
+          fi
