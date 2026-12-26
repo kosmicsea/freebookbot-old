@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: '/freebookbot',
-  // base: 'https://USERNAME.github.io',
+  site: 'https://kosmicsea.github.io',
+  base: '/freebookbot',
 });
