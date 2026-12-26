@@ -1,0 +1,41 @@
+---
+import { books, isFresh, allTags } from '../lib/books';
+import Layout from '../layouts/Layout.astro';
+import BookCard from '../components/BookCard.astro';
+
+const base = import.meta.env.BASE_URL;
+const fresh = books.filter(b => isFresh(b)).slice(0, 20);
+const featured = books.filter(b => b.tier === 'feature').slice(0, 24);
+---
+<Layout title="Free ebooks for self-sufficiency">
+  <h1>Free ebooks for self-sufficiency</h1>
+  <p class="lede">{books.length} titles · {fresh.length} added this week</p>
+
+  <section>
+    <h2>Added this week</h2>
+    <div class="grid">
+      {fresh.map(b => <BookCard book={b} />)}
+    </div>
+  </section>
+
+  <section>
+    <h2>Featured</h2>
+    <div class="grid">
+      {featured.map(b => <BookCard book={b} />)}
+    </div>
+  </section>
+
+  <section>
+    <h2>Browse by topic</h2>
+    <ul class="tags">
+      {allTags.map(t => (
+        <li><a href={`${base}tag/${t}`}>{t.replace(/-/g, ' ')}</a></li>
+      ))}
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .tags { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; }
+</style>
