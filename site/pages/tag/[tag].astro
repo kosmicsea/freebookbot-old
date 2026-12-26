@@ -1,0 +1,21 @@
+---
+import { books, allTags } from '../../lib/books';
+import Layout from '../../layouts/Layout.astro';
+import BookCard from '../../components/BookCard.astro';
+
+export function getStaticPaths() {
+  return allTags.map(tag => ({
+    params: { tag },
+    props: { tag, items: books.filter(b => b.tags.includes(tag)) },
+  }));
+}
+const { tag, items } = Astro.props;
+---
+<Layout title={`${tag.replace(/-/g, ' ')} — free ebooks`}>
+  <h1>{tag.replace(/-/g, ' ')}</h1>
+  <p>{items.length} titles</p>
+  <div class="grid">{items.map(b => <BookCard book={b} />)}</div>
+</Layout>
+<style>
+  .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+</style>
